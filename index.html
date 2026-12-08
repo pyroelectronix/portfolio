@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><span>IM<b>.</b></span></div>
@@ -371,6 +371,44 @@
         </div>
       </article>
 
+      <article class="showcase flip hidden" id="webapp2" data-cat="poster">
+        <div class="sc-media">
+          <div class="sc-stage" role="group" aria-label="Project screenshots">
+            <button class="sc-slide active" type="button" data-img="assets/webapp/ca-overview.webp" data-title="Certificate of Appearance Generator (generate certificate and records dashboard)" style="--c:#16264a">
+              <img src="assets/webapp/ca-overview.webp" width="1376" height="768" decoding="async" alt="Certificate of Appearance Generator: certificate request form with live preview, and the records dashboard" />
+            </button>
+            <button class="sc-slide" type="button" data-img="assets/webapp/ca-records-access.webp" data-title="Certificate of Appearance Generator (records and password-protected certificate)" style="--c:#e4e0d8">
+              <img src="assets/webapp/ca-records-access.webp" width="1376" height="768" decoding="async" loading="lazy" alt="Records list and the password prompt for restricted certificates" />
+            </button>
+            <button class="sc-slide" type="button" data-img="assets/webapp/ca-in-use.webp" data-title="Certificate of Appearance Generator (in use on the desktop)" style="--c:#8a8a86">
+              <img src="assets/webapp/ca-in-use.webp" width="1376" height="768" decoding="async" loading="lazy" alt="The generator running on a desktop monitor" />
+            </button>
+            <span class="sc-badge">Click to view</span>
+            <button class="sc-arrow prev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="sc-arrow next" type="button" aria-label="Next picture">&#8250;</button>
+          </div>
+          <div class="sc-thumbs" role="tablist">
+            <button class="sc-thumb active" type="button" role="tab" aria-label="Overview"><img src="assets/webapp/ca-overview.webp" alt="" loading="lazy" /><span>Overview</span></button>
+            <button class="sc-thumb" type="button" role="tab" aria-label="Records and access"><img src="assets/webapp/ca-records-access.webp" alt="" loading="lazy" /><span>Records &amp; access</span></button>
+            <button class="sc-thumb" type="button" role="tab" aria-label="In use"><img src="assets/webapp/ca-in-use.webp" alt="" loading="lazy" /><span>In use</span></button>
+          </div>
+        </div>
+        <div class="sc-info">
+          <p class="sc-eyebrow"><span class="dot"></span>Web Application &middot; Document automation</p>
+          <h3 class="sc-title">Certificate of Appearance<br /><em>Generator</em></h3>
+          <p class="sc-text">An automated web-based platform built with Google Apps Script, with its data stored in Google Sheets. Made for the BFP Quezon Fire Communication Operations Section, it speeds up the paperwork: a quick request form on the left creates a unique certificate number automatically, and a live preview on the right lets you check and print the certificate right away.</p>
+          <ul class="sc-feats">
+            <li>Quick request form for single or group appearance</li>
+            <li>Unique certificate number made automatically</li>
+            <li>Live, real-time document preview for printing</li>
+            <li>Records dashboard with search, edit and reprint</li>
+            <li>Password-protected restricted certificates</li>
+          </ul>
+          <div class="sc-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>Certificate Generator</span><span>Print-ready</span></div>
+          <p class="sc-credit">Built by PyroElectronix</p>
+        </div>
+      </article>
+
       <div class="grid" id="grid">
         <!-- EDIT: set data-img to your image path (e.g. assets/work-1.jpg) and update the title.
              data-cat must stay one of: branding (Certificates), logo (Graphic Design), social (Apparel Design), poster (Website and Web Application) -->
@@ -404,7 +442,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=21"></script>
-  <script src="script.js?v=21"></script>
+  <script src="circuit.js?v=22"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
