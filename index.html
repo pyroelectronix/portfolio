@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><span>IM<b>.</b></span></div>
@@ -409,6 +409,44 @@
         </div>
       </article>
 
+      <article class="showcase hidden" id="webapp3" data-cat="poster">
+        <div class="sc-media">
+          <div class="sc-stage" role="group" aria-label="Project screenshots">
+            <button class="sc-slide active" type="button" data-img="assets/webapp/tm-dashboard.webp" data-title="Transmittal Monitoring Dashboard (analytics dashboard)" style="--c:#2a2623">
+              <img src="assets/webapp/tm-dashboard.webp" width="1376" height="768" decoding="async" alt="Transmittal Monitoring Dashboard with document and status analytics on a laptop" />
+            </button>
+            <button class="sc-slide" type="button" data-img="assets/webapp/tm-records.webp" data-title="Transmittal Monitoring Dashboard (records with search and filters)" style="--c:#e4e0d8">
+              <img src="assets/webapp/tm-records.webp" width="1376" height="768" decoding="async" loading="lazy" alt="Records list with search, filters, status and export to CSV" />
+            </button>
+            <button class="sc-slide" type="button" data-img="assets/webapp/tm-new-entry.webp" data-title="Transmittal Monitoring Dashboard (encode new entry)" style="--c:#e4e0d8">
+              <img src="assets/webapp/tm-new-entry.webp" width="1376" height="768" decoding="async" loading="lazy" alt="Encode New Entry form for a new document" />
+            </button>
+            <span class="sc-badge">Click to view</span>
+            <button class="sc-arrow prev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="sc-arrow next" type="button" aria-label="Next picture">&#8250;</button>
+          </div>
+          <div class="sc-thumbs" role="tablist">
+            <button class="sc-thumb active" type="button" role="tab" aria-label="Dashboard"><img src="assets/webapp/tm-dashboard.webp" alt="" loading="lazy" /><span>Dashboard</span></button>
+            <button class="sc-thumb" type="button" role="tab" aria-label="Records"><img src="assets/webapp/tm-records.webp" alt="" loading="lazy" /><span>Records</span></button>
+            <button class="sc-thumb" type="button" role="tab" aria-label="New entry"><img src="assets/webapp/tm-new-entry.webp" alt="" loading="lazy" /><span>New entry</span></button>
+          </div>
+        </div>
+        <div class="sc-info">
+          <p class="sc-eyebrow"><span class="dot"></span>Web Application &middot; Document tracking</p>
+          <h3 class="sc-title">Transmittal<br /><em>Monitoring Dashboard</em></h3>
+          <p class="sc-text">An intuitive web-based platform to track, organize and monitor document transmittals in real time. It is built with Google Apps Script, with its data stored in Google Sheets, and gives the office interactive visual analytics, status tracking and detailed category breakdowns.</p>
+          <ul class="sc-feats">
+            <li>Interactive analytics: documents, status, types and transmitters</li>
+            <li>Encode new entries with an automatic document number</li>
+            <li>Records search with filters by month, direction, status and importance</li>
+            <li>Importance levels and quick status updates</li>
+            <li>Auto-refresh and CSV export</li>
+          </ul>
+          <div class="sc-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>Analytics Dashboard</span><span>CSV Export</span></div>
+          <p class="sc-credit">Built by PyroElectronix</p>
+        </div>
+      </article>
+
       <div class="grid" id="grid">
         <!-- EDIT: set data-img to your image path (e.g. assets/work-1.jpg) and update the title.
              data-cat must stay one of: branding (Certificates), logo (Graphic Design), social (Apparel Design), poster (Website and Web Application) -->
@@ -442,7 +480,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=22"></script>
-  <script src="script.js?v=22"></script>
+  <script src="circuit.js?v=23"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>
