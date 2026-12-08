@@ -221,6 +221,43 @@
   };
   const rings = $$(".apparel").map((sec) => makeRing(sec, (cards, i) => openLb(cards.map(toItem), i)));
 
+  // Featured web application: pictures change by themselves, thumbnails and arrows jump, click to view large
+  const showcases = $$(".showcase").map((sec) => {
+    const slides = $$(".sc-slide", sec);
+    const thumbs = $$(".sc-thumb", sec);
+    const DUR = 5000;
+    let idx = 0, timer = null, hovering = false, visible = false;
+    sec.style.setProperty("--sc-dur", DUR + "ms");
+    const go = (i, user) => {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("active", k === idx));
+      thumbs.forEach((t, k) => { t.classList.remove("run"); t.classList.toggle("active", k === idx); });
+      if (user) restart(); else arm();
+    };
+    const arm = () => {
+      clearTimeout(timer);
+      thumbs.forEach((t) => t.classList.remove("run"));
+      if (reduced || hovering || !visible) return;
+      const t = thumbs[idx];
+      void t.offsetWidth;
+      t.classList.add("run");
+      timer = setTimeout(() => go(idx + 1), DUR);
+    };
+    const restart = () => arm();
+    thumbs.forEach((t, k) => t.addEventListener("click", () => go(k, true)));
+    $(".sc-arrow.prev", sec)?.addEventListener("click", (e) => { e.stopPropagation(); go(idx - 1, true); });
+    $(".sc-arrow.next", sec)?.addEventListener("click", (e) => { e.stopPropagation(); go(idx + 1, true); });
+    const stage = $(".sc-stage", sec);
+    stage.addEventListener("click", (e) => {
+      if (e.target.closest(".sc-arrow")) return;
+      openLb(slides.map(toItem), idx);
+    });
+    stage.addEventListener("mouseenter", () => { hovering = true; arm(); });
+    stage.addEventListener("mouseleave", () => { hovering = false; arm(); });
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting && !sec.classList.contains("hidden"); arm(); }, { threshold: 0.3 }).observe(sec);
+    return { section: sec, refresh: () => { visible = !sec.classList.contains("hidden"); arm(); } };
+  });
+
   // Selected work: nothing is shown until a category tab is clicked
   const tiles = $$(".tile");
   const chips = $$(".chip");
@@ -232,6 +269,10 @@
       const show = f === r.section.dataset.cat;
       r.section.classList.toggle("hidden", !show);
       if (show) r.layout();
+    });
+    showcases.forEach((s) => {
+      s.section.classList.toggle("hidden", f !== s.section.dataset.cat);
+      s.refresh();
     });
     workEmpty?.classList.toggle("hidden", !!f);
   };
