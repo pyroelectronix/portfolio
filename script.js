@@ -275,7 +275,19 @@
       s.refresh();
     });
     workEmpty?.classList.toggle("hidden", !!f);
+    $(".filters")?.classList.toggle("nudge", !f);
   };
+  // category cards in the empty state: show live counts, click to open that category
+  const countText = { poster: ["project", "projects"], social: ["design", "designs"], branding: ["certificate", "certificates"], logo: ["graphic", "graphics"] };
+  $$("[data-count]").forEach((el) => {
+    const k = el.dataset.count;
+    const n = k === "poster" ? $$(`.showcase[data-cat="${k}"]`).length : $$(`.apparel[data-cat="${k}"] .a-card`).length;
+    el.textContent = `${n} ${countText[k][n === 1 ? 0 : 1]}`;
+  });
+  $$(".we-card").forEach((card) => card.addEventListener("click", () => {
+    showCategory(card.dataset.go);
+    $(".work-head")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }));
   showCategory(null);
   chips.forEach((chip) => chip.addEventListener("click", () => showCategory(chip.dataset.filter)));
 
