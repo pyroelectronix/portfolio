@@ -4,6 +4,13 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover)").matches;
 
+  // Portrait: if the photo file is missing, drop the broken image so the "IM" placeholder shows
+  // (done here instead of an inline onerror attribute, so the strict Content-Security-Policy can block all inline scripts)
+  const portrait = $("#photo img");
+  if (portrait) {
+    if (portrait.complete && !portrait.naturalWidth) portrait.remove();
+    else portrait.addEventListener("error", () => portrait.remove());
+  }
   // Year
   $("#year").textContent = $("#year2").textContent = new Date().getFullYear();
 
