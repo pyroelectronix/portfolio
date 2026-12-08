@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><span>ENGR<b>.</b>IMM</span></div>
@@ -144,7 +144,40 @@
       </div>
 
       <!-- Nothing is shown until a category tab above is clicked -->
-      <p class="work-empty" id="workEmpty">Select a category above to view the projects.</p>
+      <!-- Shown until a category tab is clicked: animated category cards + scrolling strips of work -->
+      <div class="work-empty" id="workEmpty">
+        <p class="we-hint"><span class="we-arrow" aria-hidden="true">&uarr;</span>Pick a category to explore my work</p>
+        <div class="we-grid">
+          <button class="we-card" type="button" data-go="poster" style="--d:0.0s">
+            <span class="we-fan" aria-hidden="true"><img src="assets/webapp/bfp-monitoring-desk.webp" alt="" decoding="async" /><img src="assets/webapp/ca-in-use.webp" alt="" decoding="async" /><img src="assets/webapp/tm-dashboard.webp" alt="" decoding="async" /></span>
+            <span class="we-name">Website and Web Application</span>
+            <span class="we-count" data-count="poster"></span>
+            <span class="we-go">View &rarr;</span>
+          </button>
+          <button class="we-card" type="button" data-go="social" style="--d:0.35s">
+            <span class="we-fan" aria-hidden="true"><img src="assets/apparel/caltag-set-1.webp" alt="" decoding="async" /><img src="assets/apparel/takrawistang.webp" alt="" decoding="async" /><img src="assets/apparel/bumberong-set.webp" alt="" decoding="async" /></span>
+            <span class="we-name">Apparel Design</span>
+            <span class="we-count" data-count="social"></span>
+            <span class="we-go">View &rarr;</span>
+          </button>
+          <button class="we-card" type="button" data-go="branding" style="--d:0.7s">
+            <span class="we-fan" aria-hidden="true"><img src="assets/certificates/canvas-painting-1st.webp" alt="" decoding="async" /><img src="assets/certificates/ufo-2025-overall-champion.webp" alt="" decoding="async" /><img src="assets/certificates/kaway-sepak-takraw.webp" alt="" decoding="async" /></span>
+            <span class="we-name">Certificates</span>
+            <span class="we-count" data-count="branding"></span>
+            <span class="we-go">View &rarr;</span>
+          </button>
+          <button class="we-card" type="button" data-go="logo" style="--d:1.0499999999999998s">
+            <span class="we-fan" aria-hidden="true"><img src="assets/graphics/soon-to-rise.webp" alt="" decoding="async" /><img src="assets/graphics/kaway-tarpaulin.webp" alt="" decoding="async" /><img src="assets/graphics/inauguration-4x8.webp" alt="" decoding="async" /></span>
+            <span class="we-name">Graphic Design</span>
+            <span class="we-count" data-count="logo"></span>
+            <span class="we-go">View &rarr;</span>
+          </button>
+        </div>
+        <div class="we-marquee" aria-hidden="true">
+          <div class="we-row"><div class="we-line"><img src="assets/apparel/caltag-set-1.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/canvas-painting-1st.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/soon-to-rise.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/tm-dashboard.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/bumberong-set.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/ufo-2025-overall-champion.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/kaway-tarpaulin.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/ca-in-use.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/caltag-set-1.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/canvas-painting-1st.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/soon-to-rise.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/tm-dashboard.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/bumberong-set.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/ufo-2025-overall-champion.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/kaway-tarpaulin.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/ca-in-use.webp" alt="" decoding="async" loading="lazy" /></div></div>
+          <div class="we-row rev"><div class="we-line"><img src="assets/graphics/trophy-champion.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/bfp-key-features.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/mosar-polo.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/kaway-sepak-takraw.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/groundbreaking-welcome.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/ca-overview.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/kaway-tee.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/ufo-2024-overall-champion.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/trophy-champion.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/bfp-key-features.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/mosar-polo.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/kaway-sepak-takraw.webp" alt="" decoding="async" loading="lazy" /><img src="assets/graphics/groundbreaking-welcome.webp" alt="" decoding="async" loading="lazy" /><img src="assets/webapp/ca-overview.webp" alt="" decoding="async" loading="lazy" /><img src="assets/apparel/kaway-tee.webp" alt="" decoding="async" loading="lazy" /><img src="assets/certificates/ufo-2024-overall-champion.webp" alt="" decoding="async" loading="lazy" /></div></div>
+        </div>
+      </div>
 
       <!-- APPAREL DESIGN: cards on a rotating 3D ring. It eases to a stop while the mouse is over it and resumes when the mouse leaves.
            To add a design: copy one <button class="a-card"> block, change data-img, data-title, src, alt and the two text lines. -->
@@ -480,7 +513,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=25"></script>
-  <script src="script.js?v=25"></script>
+  <script src="circuit.js?v=26"></script>
+  <script src="script.js?v=26"></script>
 </body>
 </html>
