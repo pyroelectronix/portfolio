@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><span>IM<b>.</b></span></div>
@@ -136,7 +136,7 @@
       <div class="work-head">
         <h2 class="display section-title split" data-split>Selected work</h2>
         <div class="filters reveal" role="tablist" aria-label="Filter projects">
-          <button class="pill chip" data-filter="poster">Web Application</button>
+          <button class="pill chip" data-filter="poster">Website and Web Application</button>
           <button class="pill chip" data-filter="social">Apparel Design</button>
           <button class="pill chip" data-filter="branding">Certificates</button>
           <button class="pill chip" data-filter="logo">Graphic Design</button>
@@ -330,10 +330,50 @@
         </div>
       </div>
 
+      <!-- WEBSITE AND WEB APPLICATION: one featured project with 3 showcase images.
+           The images change by themselves; click a thumbnail to jump, click the big picture to view it large (arrows / ← → keys work).
+           To add or replace a picture: put it in assets/webapp/, then edit the matching data-img, src and data-title below. -->
+      <article class="showcase hidden" id="webapp" data-cat="poster">
+        <div class="sc-media">
+          <div class="sc-stage" id="scStage" role="group" aria-label="Project screenshots">
+            <button class="sc-slide active" type="button" data-img="assets/webapp/bfp-quezon-records.webp" data-title="BFP Quezon - Fire Incident Monitoring (incident records)" style="--c:#e6e0d6">
+              <img src="assets/webapp/bfp-quezon-records.webp" width="1376" height="768" decoding="async" alt="BFP Quezon Fire Incident Monitoring dashboard with incident records" />
+            </button>
+            <button class="sc-slide" type="button" data-img="assets/webapp/bfp-key-features.webp" data-title="BFP Quezon - Fire Incident Monitoring (key features and new entry form)" style="--c:#e6e0d6">
+              <img src="assets/webapp/bfp-key-features.webp" width="1376" height="768" decoding="async" loading="lazy" alt="Key features and the new fire incident entry form" />
+            </button>
+            <button class="sc-slide" type="button" data-img="assets/webapp/bfp-monitoring-desk.webp" data-title="BFP Quezon - Fire Incident Monitoring (in use on the monitoring desk)" style="--c:#2b2b2b">
+              <img src="assets/webapp/bfp-monitoring-desk.webp" width="1376" height="768" decoding="async" loading="lazy" alt="The dashboard running on two monitors at the operations desk" />
+            </button>
+            <span class="sc-badge">Click to view</span>
+            <button class="sc-arrow prev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="sc-arrow next" type="button" aria-label="Next picture">&#8250;</button>
+          </div>
+          <div class="sc-thumbs" role="tablist">
+            <button class="sc-thumb active" type="button" role="tab" aria-label="Incident records"><img src="assets/webapp/bfp-quezon-records.webp" alt="" loading="lazy" /><span>Records</span></button>
+            <button class="sc-thumb" type="button" role="tab" aria-label="Key features"><img src="assets/webapp/bfp-key-features.webp" alt="" loading="lazy" /><span>Key features</span></button>
+            <button class="sc-thumb" type="button" role="tab" aria-label="In use"><img src="assets/webapp/bfp-monitoring-desk.webp" alt="" loading="lazy" /><span>In use</span></button>
+          </div>
+        </div>
+        <div class="sc-info">
+          <p class="sc-eyebrow"><span class="dot"></span>Featured project &middot; Web Application</p>
+          <h3 class="sc-title">BFP Quezon<br /><em>Fire Incident Monitoring</em></h3>
+          <p class="sc-text">A web-based dashboard built with Google Apps Script, with the data stored securely in Google Sheets. It helps the team track and analyze fire incidents and enter new records quickly.</p>
+          <ul class="sc-feats">
+            <li>Real-time incident dashboard</li>
+            <li>Visual analytics (charts &amp; reports)</li>
+            <li>Incident records management</li>
+            <li>Easy data entry and update</li>
+            <li>Exportable reports (CSV)</li>
+          </ul>
+          <div class="sc-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>Web Dashboard</span><span>No extra server</span></div>
+          <p class="sc-credit">Made by Pyroelectronix</p>
+        </div>
+      </article>
+
       <div class="grid" id="grid">
         <!-- EDIT: set data-img to your image path (e.g. assets/work-1.jpg) and update the title.
              data-cat must stay one of: branding (Certificates), logo (Graphic Design), social (Apparel Design), poster (Website and Web Application) -->
-        <a class="tile reveal" data-cat="poster" data-title="Project Four" data-img="" href="#work"><span class="num">04</span><span class="t">Project Four</span><span class="c">Website and Web Application</span></a>
       </div>
     </section>
 
@@ -364,7 +404,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="circuit.js?v=21"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
