@@ -406,7 +406,7 @@
     if (!form) return;
     const status = $("#inqStatus");
     const btn = $(".inq-send", form);
-    const MAIL = "monsonian121595@gmail.com";
+    const MAIL = "pyroelectronix@gmail.com";
     const say = (t, c) => { status.textContent = t; status.className = "inq-status" + (c ? " " + c : ""); };
     let last = 0;
     form.addEventListener("submit", async (e) => {
