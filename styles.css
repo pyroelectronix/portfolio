@@ -443,3 +443,7 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 
 .mark { display: inline-flex; align-items: center; }
 .mark img { margin-right: 0.5rem; width: 40px; height: 40px; object-fit: contain; display: block; }
+
+.apps i { background: transparent; overflow: visible; }
+.apps i img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.apps li:hover i { background: transparent; }
