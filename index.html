@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=38" />
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><span>ENGR<b>.</b>IMM</span></div>
@@ -501,6 +501,20 @@
             <a class="ic-btn magnetic" href="https://www.instagram.com/ianmonson/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @ianmonson" title="Instagram"><img src="assets/logos/instagram.webp" alt="" width="32" height="32" /></a>
             <a class="ic-btn magnetic" href="tel:+639705723548" aria-label="Call +63 970-572-3548" title="Call +63 970-572-3548"><img src="assets/logos/phone.webp" alt="" width="32" height="32" /></a>
           </div>
+
+      <form class="inq reveal" id="inqForm" data-endpoint="" novalidate>
+        <h3 class="inq-title">Send an inquiry</h3>
+        <div class="inq-row">
+          <label class="fld"><span>Name</span><input type="text" name="name" maxlength="80" autocomplete="name" required /></label>
+          <label class="fld"><span>Email</span><input type="email" name="email" maxlength="120" autocomplete="email" required /></label>
+        </div>
+        <label class="fld"><span>Subject</span><input type="text" name="subject" maxlength="120" placeholder="e.g. Website, poster or apparel design" /></label>
+        <label class="fld"><span>Message</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="pill inq-send" type="submit">Send message</button>
+        <p class="inq-status" id="inqStatus" role="status" aria-live="polite"></p>
+      </form>
+
     </section>
   </main>
 
@@ -518,7 +532,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=37"></script>
-  <script src="script.js?v=37"></script>
+  <script src="circuit.js?v=38"></script>
+  <script src="script.js?v=38"></script>
 </body>
 </html>
