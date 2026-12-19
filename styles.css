@@ -455,3 +455,7 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 .ic-btn img { width: 32px; height: 32px; object-fit: contain; display: block; flex: none; }
 .ic-btn:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 26px -14px rgba(255, 90, 31, 0.55); }
 @media (max-width: 520px) { .ic-btn span { display: none; } .ic-btn { padding: 0.55rem; } .ic-links { gap: 0.75rem; } }
+
+/* icon-only contact buttons */
+.ic-btn { width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
+.ic-btn img { width: 34px; height: 34px; }
