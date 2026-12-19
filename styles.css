@@ -500,3 +500,16 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 .topnav.hide { transform: none; }
 .topnav::before { content: ""; position: absolute; z-index: -1; inset: -8px var(--gap); border-radius: 99px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35); opacity: 0; transition: opacity 0.35s var(--ease); pointer-events: none; }
 .topnav.scrolled::before { opacity: 1; }
+
+/* Audit fixes: accessible orange for small text (AA contrast), skip link, bigger tap targets, readable small print */
+:root { --accent-text: #c2410c; }
+.accent, .sc-eyebrow, .a-meta small, .we-go, .tile .c { color: var(--accent-text); }
+.skip-link { position: fixed; left: 12px; top: -64px; z-index: 200; background: #141414; color: #fff; padding: 0.7rem 1.1rem; border-radius: 99px; font-weight: 600; transition: top 0.2s; }
+.skip-link:focus { top: 12px; }
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.timeline .meta { font-size: 0.78rem; }
+.apps small { font-size: 0.76rem; }
+@media (pointer: coarse) {
+  .topnav nav .pill.small, .chip, .link-btn, .mark { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .link-btn { padding-inline: 0.8rem; }
+}
