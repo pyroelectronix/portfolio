@@ -12,7 +12,7 @@
     else portrait.addEventListener("error", () => portrait.remove());
   }
   // Year
-  $("#year").textContent = $("#year2").textContent = new Date().getFullYear();
+  $$("#year, #year2").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   // Split headings into letters for the slide-up animation.
   // Letters are grouped into words (no-wrap) with real spaces between them,
