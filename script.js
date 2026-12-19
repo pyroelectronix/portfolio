@@ -430,14 +430,27 @@
         location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(data.subject || "Portfolio inquiry") + "&body=" + body;
         return say("Opening your email app…");
       }
-      btn.disabled = true; say("Sending…");
+      btn.disabled = true; say("");
+      form.style.minHeight = form.offsetHeight + "px";
+      form.classList.add("is-sending");
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       try {
-        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+        await Promise.all([
+          fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }),
+          wait(reduced ? 600 : 2600), // let the plane fly for a moment
+        ]);
         last = Date.now(); form.reset();
-        say("Thank you! Your message was sent. I will reply to your email soon.", "ok");
+        form.classList.remove("is-sending"); form.classList.add("is-sent");
+        const again = $(".inq-again", form); if (again) again.focus({ preventScroll: true });
       } catch (err) {
+        form.classList.remove("is-sending");
         say("Sorry, it could not be sent. Please email " + MAIL + " directly.", "err");
       } finally { btn.disabled = false; }
+    });
+    form.addEventListener("click", (e) => {
+      if (!e.target.closest(".inq-again")) return;
+      form.classList.remove("is-sent"); form.style.minHeight = ""; say("");
+      const n = form.elements.name; if (n) n.focus();
     });
     form.addEventListener("input", (e) => e.target.classList && e.target.classList.remove("bad"));
   })();
