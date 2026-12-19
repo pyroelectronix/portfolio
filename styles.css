@@ -478,3 +478,7 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 .cover .small-label, .cover-info { position: relative; z-index: 3; }
 .cover-info, .cover-info * , .cover .small-label { -webkit-user-select: text; user-select: text; }
 .cover .display { position: relative; z-index: 1; -webkit-user-select: text; user-select: text; }
+
+/* Cover info: no gap before the last line, which is smaller */
+.cover-info > div { gap: 0.1rem; }
+.cover-info .gap { margin-top: 0; font-size: 0.82em; opacity: 0.85; }
