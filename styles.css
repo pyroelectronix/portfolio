@@ -6,8 +6,8 @@
   --muted: #6f6f6c;
   --line: rgba(0, 0, 0, 0.13);
   --accent: #ff5a1f;
-  --display: "Anton", Impact, "Arial Narrow", sans-serif;
-  --sans: "Urbanist", system-ui, sans-serif;
+  --display: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gap: 12px;
   --radius: 14px;
@@ -440,3 +440,12 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal, .split .ch, .split.sink .ch { opacity: 1; transform: none; filter: none; }
 }
+
+/* Geist / Inter / system-ui: headings use bold weight and tighter tracking */
+.display, .sc-title, .mark, .loader, .num, .tile .t, .we-name, .lb-cap, .photo .ph { font-weight: 800; letter-spacing: -0.04em; }
+.loader { font-size: clamp(2.6rem, 11vw, 7rem); }
+.display { line-height: 0.95; }
+.sc-title { font-size: clamp(1.7rem, 3.6vw, 2.9rem); line-height: 1; }
+.tile .t { font-size: 1.35rem; }
+.we-name { font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.cover .display { font-size: clamp(2.6rem, 14.5vw, 15rem); }
