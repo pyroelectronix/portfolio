@@ -462,3 +462,14 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 
 /* Info block now sits under the Portfolio title */
 .cover-info { padding: 0; margin: 1.6rem 0 0; width: 100%; font-size: clamp(0.85rem, 1.1vw, 0.95rem); }
+
+/* Cover: everything centered with comfortable line spacing */
+.cover-inner { text-align: center; }
+.cover .small-label { letter-spacing: 0.06em; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.cover-title { justify-content: center; margin-top: 0.4rem; }
+.cover .display { text-align: center; line-height: 0.95; }
+.cover-info { display: block; text-align: center; margin: 2rem auto 0; line-height: 1.6; }
+.cover-info > div { display: grid; gap: 0.35rem; justify-items: center; }
+.cover-info p { margin: 0; }
+.cover-info .gap { margin-top: 1rem; }
+.cover-info .accent.strong { font-size: 1.05em; letter-spacing: 0.01em; }
