@@ -495,3 +495,8 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
   .hello-title { text-align: center; }
   .bio { text-align: center; hyphens: manual; margin-inline: auto; line-height: 1.65; }
 }
+
+/* Top nav always visible; gets a frosted bar behind it once the page is scrolled */
+.topnav.hide { transform: none; }
+.topnav::before { content: ""; position: absolute; z-index: -1; inset: -8px var(--gap); border-radius: 99px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35); opacity: 0; transition: opacity 0.35s var(--ease); pointer-events: none; }
+.topnav.scrolled::before { opacity: 1; }
