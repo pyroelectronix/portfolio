@@ -486,3 +486,12 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 /* Cover: height follows its content (no big empty space), with padding that scales like the other sections */
 .cover { min-height: 0; justify-content: flex-start; padding-block: clamp(4.5rem, 8vw, 6rem) clamp(2rem, 4vw, 3rem); }
 @media (max-width: 700px) { .cover { padding-block: 4.5rem 2rem; } }
+
+/* Hello section: centered when it stacks on tablets and phones (desktop unchanged) */
+@media (max-width: 900px) {
+  .hello { justify-items: center; text-align: center; }
+  .photo { margin-inline: auto; }
+  .hello-text { width: 100%; text-align: center; }
+  .hello-title { text-align: center; }
+  .bio { text-align: center; hyphens: manual; margin-inline: auto; line-height: 1.65; }
+}
