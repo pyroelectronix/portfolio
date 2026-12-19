@@ -440,3 +440,6 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal, .split .ch, .split.sink .ch { opacity: 1; transform: none; filter: none; }
 }
+
+.mark { display: inline-flex; align-items: center; }
+.mark img { margin-right: 0.5rem; width: 40px; height: 40px; object-fit: contain; display: block; }
