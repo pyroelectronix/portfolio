@@ -513,3 +513,7 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
   .topnav nav .pill.small, .chip, .link-btn, .mark { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .link-btn { padding-inline: 0.8rem; }
 }
+
+/* Contact: the big "Let's talk" link must never cover the icon buttons */
+.contact .big { line-height: 0.9; position: relative; z-index: 1; }
+.contact .ic-links { position: relative; z-index: 5; margin-top: 2rem; }
