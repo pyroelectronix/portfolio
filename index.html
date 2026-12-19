@@ -11,12 +11,17 @@
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="Ian Monson — Electronics Engineer, AI- Web Developer, Graphics Designer, Firefighter" />
   <meta property="og:type" content="website" />
+  <meta property="og:description" content="Selected work in web applications, apparel design, certificates and graphic design by Engr. Ian M. Monson, ECT." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=51" />
+  <link rel="stylesheet" href="styles.css?v=52" />
+  <noscript><link rel="stylesheet" href="noscript.css" /></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <div class="loader" id="loader" aria-hidden="true"><span>ENGR<b>.</b>IMM</span></div>
   <canvas id="circuit" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
@@ -492,7 +497,7 @@
     <button id="toTop" class="link-btn">Back to top ↑</button>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
     <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous picture">&#8249;</button>
     <div class="lb-body" id="lbBody"></div>
@@ -501,7 +506,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=51"></script>
-  <script src="script.js?v=51"></script>
+  <script src="circuit.js?v=52"></script>
+  <script src="script.js?v=52"></script>
 </body>
 </html>
