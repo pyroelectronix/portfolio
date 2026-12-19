@@ -482,3 +482,7 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 /* Cover info: no gap before the last line, which is smaller */
 .cover-info > div { gap: 0.1rem; }
 .cover-info .gap { margin-top: 0; font-size: 0.82em; opacity: 0.85; }
+
+/* Cover: height follows its content (no big empty space), with padding that scales like the other sections */
+.cover { min-height: 0; justify-content: flex-start; padding-block: clamp(4.5rem, 8vw, 6rem) clamp(2rem, 4vw, 3rem); }
+@media (max-width: 700px) { .cover { padding-block: 4.5rem 2rem; } }
