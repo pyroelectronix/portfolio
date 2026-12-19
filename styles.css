@@ -459,3 +459,6 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 /* icon-only contact buttons */
 .ic-btn { width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
 .ic-btn img { width: 34px; height: 34px; }
+
+/* Info block now sits under the Portfolio title */
+.cover-info { padding: 0; margin: 1.6rem 0 0; width: 100%; font-size: clamp(0.85rem, 1.1vw, 0.95rem); }
