@@ -459,3 +459,20 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 /* icon-only contact buttons */
 .ic-btn { width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
 .ic-btn img { width: 34px; height: 34px; }
+
+/* Inquiry form */
+.inq { max-width: 640px; margin: 2.5rem auto 0; text-align: left; display: grid; gap: 1rem; padding: clamp(1.1rem, 3vw, 1.8rem); border: 1px solid var(--line); border-radius: 22px; background: var(--panel); backdrop-filter: blur(6px); }
+.inq-title { font-family: var(--sans); font-weight: 600; font-size: 1.15rem; color: var(--strong); }
+.inq-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fld { display: grid; gap: 0.35rem; min-width: 0; }
+.fld span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fld input, .fld textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--fg); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.75rem 0.9rem; transition: border-color 0.25s, box-shadow 0.25s; resize: vertical; }
+.fld input:focus, .fld textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.18); }
+.fld input.bad, .fld textarea.bad { border-color: #d93025; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.inq-send { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; background: var(--accent); color: #111; padding: 0.8rem 1.6rem; }
+.inq-send:disabled { opacity: 0.6; cursor: progress; }
+.inq-status { min-height: 1.3em; font-size: 0.92rem; color: var(--muted); }
+.inq-status.ok { color: #1a7f37; }
+.inq-status.err { color: #d93025; }
+@media (max-width: 560px) { .inq-row { grid-template-columns: minmax(0, 1fr); } }
