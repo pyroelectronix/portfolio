@@ -123,14 +123,14 @@
     // chips
     chips.forEach((c) => {
       const x = px(c.x), y = px(c.y), w = c.w * G, h = c.h * G;
-      b.fillStyle = "rgba(12,12,12,0.85)";
-      b.strokeStyle = "rgba(255,255,255,0.2)";
+      b.fillStyle = "rgba(255,255,255,0.88)";
+      b.strokeStyle = "rgba(0,0,0,0.22)";
       b.lineWidth = 1.2;
       b.beginPath();
       b.roundRect(x, y, w, h, 6);
       b.fill();
       b.stroke();
-      b.strokeStyle = "rgba(255,255,255,0.08)";
+      b.strokeStyle = "rgba(0,0,0,0.09)";
       b.beginPath();
       b.roundRect(x + 8, y + 8, w - 16, h - 16, 4);
       b.stroke();
@@ -141,7 +141,7 @@
     });
 
     // traces
-    b.strokeStyle = "rgba(255,255,255,0.1)";
+    b.strokeStyle = "rgba(0,0,0,0.12)";
     b.lineWidth = 1.4;
     traces.forEach((t) => {
       b.beginPath();
@@ -151,7 +151,7 @@
     });
 
     // vias at some bends
-    b.strokeStyle = "rgba(255,255,255,0.16)";
+    b.strokeStyle = "rgba(0,0,0,0.18)";
     b.lineWidth = 1;
     traces.forEach((t) => {
       for (let i = 1; i < t.pts.length - 1; i++) {
@@ -165,8 +165,8 @@
 
     // pads
     pads.forEach((p) => {
-      b.fillStyle = "rgba(12,12,12,0.9)";
-      b.strokeStyle = "rgba(255,255,255,0.26)";
+      b.fillStyle = "rgba(255,255,255,0.92)";
+      b.strokeStyle = "rgba(0,0,0,0.28)";
       b.lineWidth = 1.2;
       b.beginPath();
       b.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
@@ -219,7 +219,7 @@
 
     ctx.save();
     ctx.translate(0, offset);
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
@@ -259,7 +259,7 @@
         ctx.beginPath();
         ctx.arc(hx, hy, 14, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.fillStyle = "rgba(190,45,0,0.95)";
         ctx.beginPath();
         ctx.arc(hx, hy, 1.8, 0, Math.PI * 2);
         ctx.fill();
