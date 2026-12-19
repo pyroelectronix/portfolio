@@ -474,7 +474,7 @@ body.ready .split .ch, .split.in .ch { transform: translateY(0); }
 .cover-info .gap { margin-top: 1rem; }
 .cover-info .accent.strong { font-size: 1.05em; letter-spacing: 0.01em; }
 
-/* The big title is decoration: it can't be selected, so copying the name / titles below it works cleanly */
-.cover .display, .cover .display * { -webkit-user-select: none; user-select: none; }
-.cover-info, .cover-info * { -webkit-user-select: text; user-select: text; }
-.cover-info { position: relative; z-index: 2; }
+/* Title, label and info are all selectable/copyable; the text blocks sit above the big letters so clicks on them never land on the title */
+.cover .small-label, .cover-info { position: relative; z-index: 3; }
+.cover-info, .cover-info * , .cover .small-label { -webkit-user-select: text; user-select: text; }
+.cover .display { position: relative; z-index: 1; -webkit-user-select: text; user-select: text; }
