@@ -399,4 +399,46 @@
     photo.style.transform = `perspective(700px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg)`;
   });
   photo.addEventListener("mouseleave", () => (photo.style.transform = ""));
+
+  // Inquiry form: sends to a Google Apps Script web app that emails me (see google-apps-script/Code.gs)
+  (function () {
+    const form = $("#inqForm");
+    if (!form) return;
+    const status = $("#inqStatus");
+    const btn = $(".inq-send", form);
+    const MAIL = "monsonian121595@gmail.com";
+    const say = (t, c) => { status.textContent = t; status.className = "inq-status" + (c ? " " + c : ""); };
+    let last = 0;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const data = { name: (f.get("name") || "").trim(), email: (f.get("email") || "").trim(), subject: (f.get("subject") || "").trim(), message: (f.get("message") || "").trim() };
+      let ok = true;
+      ["name", "email", "message"].forEach((k) => {
+        const el = form.elements[k];
+        const bad = !data[k] || (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data[k]));
+        el.classList.toggle("bad", bad);
+        if (bad) ok = false;
+      });
+      if (!ok) return say("Please fill in your name, a valid email and your message.", "err");
+      if (f.get("website")) return say("Thank you! Your message was sent.", "ok"); // honeypot: bots stop here
+      if (Date.now() - last < 15000) return say("Please wait a few seconds before sending again.", "err");
+      const ENDPOINT = (form.dataset.endpoint || "").trim();
+      if (!ENDPOINT) {
+        // No server set up yet: open the visitor's email app with the message filled in
+        const body = encodeURIComponent(data.message + "\n\n— " + data.name + " (" + data.email + ")");
+        location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(data.subject || "Portfolio inquiry") + "&body=" + body;
+        return say("Opening your email app…");
+      }
+      btn.disabled = true; say("Sending…");
+      try {
+        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+        last = Date.now(); form.reset();
+        say("Thank you! Your message was sent. I will reply to your email soon.", "ok");
+      } catch (err) {
+        say("Sorry, it could not be sent. Please email " + MAIL + " directly.", "err");
+      } finally { btn.disabled = false; }
+    });
+    form.addEventListener("input", (e) => e.target.classList && e.target.classList.remove("bad"));
+  })();
 })();
