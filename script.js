@@ -82,17 +82,16 @@
   };
   window.addEventListener("load", () => setTimeout(start, reduced ? 0 : 650));
 
-  // Scroll progress + nav hide on scroll down
+  // Scroll progress; the top nav stays visible at all times (frosted bar once scrolled)
   const nav = $("#topnav");
   const bar = $("#progress");
-  let lastY = 0;
   addEventListener("scroll", () => {
     const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
-    nav.classList.toggle("hide", y > lastY && y > 300);
-    lastY = y;
+    nav.classList.toggle("scrolled", y > 30);
   }, { passive: true });
+  nav.classList.toggle("scrolled", scrollY > 30);
 
   // Reveal on scroll (also timeline and non-hero split headings)
   const io = new IntersectionObserver((entries) => {
