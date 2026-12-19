@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><span>ENGR<b>.</b>IMM</span></div>
@@ -502,7 +502,8 @@
             <a class="ic-btn magnetic" href="tel:+639705723548" aria-label="Call +63 970-572-3548" title="Call +63 970-572-3548"><img src="assets/logos/phone.webp" alt="" width="32" height="32" /></a>
           </div>
 
-      <form class="inq reveal" id="inqForm" data-endpoint="https://script.google.com/macros/s/AKfycbynReIiR4hSiS2Xa1aP_CaYp8BzdNwwjMYG7EpEclz5ZawCl3uGXUHp3E912hBSn9g/exec" novalidate>
+      <form class="inq reveal" id="inqForm" data-endpoint="" novalidate>
+        <div class="inq-fields">
         <h3 class="inq-title">Send an inquiry</h3>
         <div class="inq-row">
           <label class="fld"><span>Name</span><input type="text" name="name" maxlength="80" autocomplete="name" required /></label>
@@ -513,6 +514,22 @@
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="pill inq-send" type="submit">Send message</button>
         <p class="inq-status" id="inqStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="inq-stage" aria-live="polite">
+          <div class="inq-pane inq-sending">
+            <div class="sky">
+              <svg class="plane" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M60 4 4 28l18 6 6 18 8-12 14 10z" fill="#ff5a1f"/><path d="M60 4 22 34l6 18 8-12z" fill="#e8480f"/><path d="M60 4 22 34 36 40z" fill="#ffb08f"/></svg>
+              <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+            </div>
+            <p>Sending your message…</p>
+          </div>
+          <div class="inq-pane inq-done">
+            <svg class="check" viewBox="0 0 52 52" width="64" height="64" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#ff5a1f" stroke-width="3"/><path d="M15 27l8 8 15-17" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Thank you!</h3>
+            <p>Your message has been sent. I will reply to you shortly.</p>
+            <button class="pill inq-again" type="button">Send another inquiry</button>
+          </div>
+        </div>
       </form>
 
     </section>
@@ -532,7 +549,7 @@
     <p class="lb-count" id="lbCount"></p>
   </div>
 
-  <script src="circuit.js?v=38"></script>
-  <script src="script.js?v=38"></script>
+  <script src="circuit.js?v=39"></script>
+  <script src="script.js?v=39"></script>
 </body>
 </html>
