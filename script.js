@@ -327,17 +327,20 @@
     });
   };
   const lbStep = (d) => { if (lbItems.length > 1) lbShow(lbIndex + d, d); };
+  let lbReturn = null;
   const openLb = (items, index) => {
+    lbReturn = document.activeElement;
     lbItems = items;
     lbShow(index);
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(() => lb.classList.add("show"));
+    requestAnimationFrame(() => { lb.classList.add("show"); $("#lbClose")?.focus({ preventScroll: true }); });
   };
   const closeLb = () => {
     lb.classList.remove("show");
     lb.setAttribute("aria-hidden", "true");
     setTimeout(() => lb.classList.remove("open"), 400);
+    if (lbReturn && lbReturn.focus) { lbReturn.focus({ preventScroll: true }); lbReturn = null; }
   };
   // work tiles: browse the tiles of the open category
   tiles.forEach((t) => {
@@ -352,8 +355,16 @@
   $("#lbNext")?.addEventListener("click", () => lbStep(1));
   lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLb();
-    else if (lb.classList.contains("open")) {
+    if (e.key === "Escape") { if (lb.classList.contains("open")) closeLb(); }
+    else if (e.key === "Tab" && lb.classList.contains("open")) {
+      // keep keyboard focus inside the viewer while it is open
+      const f = [...lb.querySelectorAll("button")].filter((b) => b.offsetParent);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    } else if (lb.classList.contains("open")) {
       if (e.key === "ArrowRight") lbStep(1);
       else if (e.key === "ArrowLeft") lbStep(-1);
     }
