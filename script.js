@@ -427,8 +427,10 @@
       if (!ENDPOINT) {
         // No server set up yet: open the visitor's email app with the message filled in
         const body = encodeURIComponent(data.message + "\n\n— " + data.name + " (" + data.email + ")");
-        location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(data.subject || "Portfolio inquiry") + "&body=" + body;
-        return say("Opening your email app…");
+        const a = document.createElement("a");
+        a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(data.subject || "Portfolio inquiry") + "&body=" + body;
+        a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+        return say("Opening your email app… if nothing opens, please email " + MAIL + " directly.");
       }
       btn.disabled = true; say("");
       form.style.minHeight = form.offsetHeight + "px";
