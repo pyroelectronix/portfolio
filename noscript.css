@@ -1,0 +1,5 @@
+/* Shown only if JavaScript is off or blocked: make sure all content is visible */
+.reveal, .split { opacity: 1 !important; transform: none !important; }
+.loader { display: none !important; }
+.work-empty { display: block; }
+#circuit { display: none; }
